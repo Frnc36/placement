@@ -6,6 +6,8 @@ type Query {
     users: [User!]! @all
     user(id: ID! @eq): User @find
 
+    places: [Place!]! @all
+    place(id: ID! @eq): Place @find
 }
 #
 "Account of a person who uses this application."
@@ -27,4 +29,23 @@ type User {
 
     "When the account was last updated."
     updated_at: DateTime!
+}
+
+type Place {
+    id: ID!
+    country: String!
+    city: String!
+    GPS: Float!
+}
+
+type Competition {
+    description: String!
+    place_id: Place!
+    time: DateTime
+}
+
+type Result{
+    point: Int!
+    competition_id: Competition!
+    user_id: User!
 }

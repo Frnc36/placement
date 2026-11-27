@@ -17,3 +17,12 @@ query{
   }
 }
 
+places: [Place!]! @all
+query{
+  places{id,country,city,GPS}
+}
+
+place(id: ID! @eq): Place @find
+query{
+  place(id:2){id,country,city,GPS}
+}
