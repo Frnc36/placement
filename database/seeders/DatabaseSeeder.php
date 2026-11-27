@@ -2,6 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Competition;
+use App\Models\Place;
+use App\Models\Result;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,7 +18,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory(10)->create();
+        Place::factory(10)->create();
+        Competition::factory(10)->create();
+        Result::factory(10)->create();
 
         User::factory()->create([
             'name' => 'Test User',
