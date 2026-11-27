@@ -11,4 +11,14 @@ class Competition extends Model
 {
     /** @use HasFactory<\Database\Factories\CompetitionFactory> */
     use HasFactory;
+
+    function placeBelongsTo()
+    {
+        return $this->belongsTo(Place::class);
+    }
+
+    function resultHasMany()
+    {
+        return $this->hasMany(Result::class);
+    }
 }

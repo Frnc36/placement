@@ -1,0 +1,19 @@
+composer create-project laravel/laravel graphql_alapok
+
+
+Lekérdezések
+
+users: [User!]! @all
+query{
+  users{id,name,email}
+}
+
+user(id: ID! @eq): User @find
+query{
+  user(id:1){
+    id,
+    name,
+    email
+  }
+}
+

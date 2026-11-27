@@ -11,4 +11,9 @@ class Place extends Model
 {
     /** @use HasFactory<\Database\Factories\PlaceFactory> */
     use HasFactory;
+
+    function competitionHasMany()
+    {
+        return $this->hasMany(Competition::class);
+    }
 }

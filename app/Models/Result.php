@@ -11,4 +11,14 @@ class Result extends Model
 {
     /** @use HasFactory<\Database\Factories\ResultFactory> */
     use HasFactory;
+
+    function userBelongsTo()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    function competitionBelongsTo()
+    {
+        return $this->belongsTo(Competition::class);
+    }
 }
